@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>PaisaSaathi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="cover">
+  <div>
+    <h1>PaisaSaathi</h1>
+    <p class="tagline">Ask about UPI, loans, budgets and scams in simple English.</p>
+  </div>
+  <section class="emergency" aria-label="Emergency help">
+    <h2>Lost money online?</h2>
+    <a class="number" href="tel:1930">1930</a>
+    <p>Call the national cybercrime helpline now, then your bank. Report it at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>.</p>
+  </section>
+  <p class="note">Never type your PIN, OTP or card number here.</p>
+  <p class="note small">Student project. Answers come from IBM Granite and can be wrong, so check important ones with your bank.</p>
+</aside>
+<main>
+  <header>
+    <h2>Chat</h2>
+    <button type="button" id="new-chat">New chat</button>
+  </header>
+  <div id="log" role="log" aria-live="polite">
+    <section id="welcome">
+      <h3>What do you need help with?</h3>
+      <div class="starters">
+        <button type="button">Check this message: "Scan this QR code and enter your PIN to receive ₹5,000"</button>
+        <button type="button">I lost money in an online fraud. What should I do now?</button>
+        <button type="button">How do I send money safely using UPI?</button>
+        <button type="button">My salary is ₹15,000. Make a budget</button>
+      </div>
+    </section>
+  </div>
+  <form id="form">
+    <label for="message" class="visually-hidden">Your question</label>
+    <textarea id="message" rows="1" maxlength="2000" placeholder="Type a question or message"></textarea>
+    <button type="submit" id="send">Send</button>
+  </form>
+</main>
+<script src="chat.js"></script>
+</body>
+</html>

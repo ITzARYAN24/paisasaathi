@@ -58,6 +58,7 @@ The solid lines are what answers questions today. The dotted line is attached bu
 | `web/` | Web page and local server |
 | `knowledge/` | Knowledge base PDF and its setup file |
 | `model/` | Granite model file and setup script |
+| `PaisaSaathi-presentation.pptx` | Project presentation |
 | `docs/problem-statement-7.pdf` | The official problem statement |
 | `docs/test-results.md` | The 12 tests and their results |
 

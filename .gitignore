@@ -1,0 +1,13 @@
+# Never commit keys or passwords
+.env
+.env.*
+apikey*.json
+*.key
+*.pem
+
+# Local files
+venv/
+__pycache__/
+
+# Your own service URL and agent IDs
+web/config.json

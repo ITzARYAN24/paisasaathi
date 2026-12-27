@@ -1,0 +1,9 @@
+spec_version: v1
+kind: model
+name: watsonx/ibm/granite-4-h-small
+display_name: Granite 4 H Small (watsonx.ai)
+description: IBM Granite 4 H Small from the free watsonx.ai Lite plan in Dallas
+model_type: chat
+provider_config:
+  custom_host: https://us-south.ml.cloud.ibm.com
+  watsonx_project_id: YOUR_WATSONX_PROJECT_ID

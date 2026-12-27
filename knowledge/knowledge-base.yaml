@@ -1,0 +1,6 @@
+spec_version: v1
+kind: knowledge_base
+name: digital_financial_literacy_knowledge_base
+description: Use this for every question about UPI, online fraud and scams, RBI fraud rules, refunds, digital loans, interest, budgeting, saving, safe banking and bank complaints in India.
+documents:
+- digital-financial-literacy-knowledge-base.pdf

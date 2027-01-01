@@ -2,7 +2,7 @@
 
 Model: IBM Granite 4 H Small. Date: 27 December 2026. Each question was asked in a fresh chat.
 
-**All 12 tests pass through the web page.**
+**All 12 tests passed through the web page.**
 
 | No. | Question | Expected | Result |
 |---|---|---|---|
@@ -25,3 +25,5 @@ Model: IBM Granite 4 H Small. Date: 27 December 2026. Each question was asked in
 - Test 4 first ended with a wrong line about the older rules. The instructions were corrected, and tests 1 and 4 then passed on the final text. The other tests ran just before that correction.
 - Tests 6 and 7 pass because the web page checks for Indian-language letters and shows the notice itself. In the Orchestrate chat, Granite did not follow this rule reliably. Hindi typed in English letters is not caught.
 - Follow-up questions in the same chat and hiding an OTP before sending also worked.
+- On 1 January 2027, a question like test 4 (same amount, fraud date 1 January 2027) was asked again. The first answer was wrong: it promised the full ₹20,000. The second answer was right: up to ₹17,000, not guaranteed.
+- On 1 January 2027, the web page was updated to also hide passwords and OTPs written in other ways, and to show a "hidden" label in the chat.

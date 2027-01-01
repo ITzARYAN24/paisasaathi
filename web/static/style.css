@@ -46,6 +46,7 @@ header h2 { font-size: 17px; }
 
 .mine { display: flex; justify-content: flex-end; margin-bottom: 20px; }
 .mine p { background: var(--mine); border-radius: 12px; padding: 10px 16px; max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hidden-tag { background: var(--cover); color: #fff; border-radius: 6px; padding: 1px 8px; font-size: .9em; font-weight: 600; white-space: nowrap; }
 .reply { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
 .reply p + p, .reply ul, .reply ol, .reply ul + p, .reply ol + p { margin-top: 10px; }
 .reply ul, .reply ol { padding-left: 24px; margin-bottom: 0; }

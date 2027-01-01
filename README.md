@@ -19,7 +19,7 @@ Many people now pay with UPI, but not everyone knows how to spot a scam, compare
 - **Explains loans.** Turns a monthly rate into a yearly one and tells the user what to compare.
 - **Makes a simple budget** from the user's income.
 - **Explains UPI** in short steps.
-- **Protects private numbers.** The web page hides OTPs, PINs and card numbers it recognises before a message is sent to IBM.
+- **Protects private numbers.** The web page hides OTPs, PINs, passwords and card numbers it recognises before a message is sent to IBM.
 - **Stays in its limits.** Does not pick shares, answer off-topic questions, or ask for a PIN or OTP.
 
 ## How it works
@@ -81,11 +81,12 @@ The agent and knowledge YAML files were written from the live agent's settings a
 
 ## Test results
 
-All 12 tests pass through the web page. See [docs/test-results.md](docs/test-results.md).
+All 12 tests passed through the web page on 27 December 2026, one run each. See [docs/test-results.md](docs/test-results.md).
 
 ## Known limits
 
 - **English only.** The web page shows a notice for Hindi and Marathi. It does not catch Hindi typed in English letters.
+- **Answers can change between runs.** On 1 January 2027, one refund question was wrong on the first try and right on the second. Check important answers with your bank.
 - **It can add small details** that are not in its facts, so important answers should be checked.
 - **The 2027 RBI fraud rules** were taken from news reports and still need checking against RBI's own document.
 

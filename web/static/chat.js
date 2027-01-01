@@ -13,6 +13,24 @@ function element(tag, className, text) {
   return node;
 }
 
+// The same four patterns are in app.py. Change both together.
+// The server hides the numbers again before anything is sent to IBM.
+function hideSecrets(text) {
+  return text
+    .replace(/\b(otp(?: code| number)?|pin|upi pin|mpin|cvv|password|passcode|pass|pwd)\b(\s*(?:is|was|:|=|-)?\s*)(\d{3}[ -]\d{3}|\d{2}[ -]\d{2}|\d{3,8})\b/gi, "$1$2[hidden]")
+    .replace(/\b(password|passcode|pass|pwd)\b(\s*(?:is|was|:|=)\s*)(?=\S*[\d@#$%^&*_])(\S{4,})/gi, "$1$2[hidden]")
+    .replace(/\b(\d{3,8})\b(\s+(?:is|was)\s+(?:my |the )?(?:otp|pin|upi pin|mpin|cvv|password|passcode)\b)/gi, "[hidden]$2")
+    .replace(/\b\d(?:[ -]?\d){11,18}\b/g, "[number hidden]");
+}
+
+// Shows the user's own message, with each hidden part as a small label.
+function showMessage(parent, text) {
+  parent.replaceChildren();
+  text.split(/(\[(?:number )?hidden\])/g).forEach((part, i) => {
+    if (part) parent.append(i % 2 ? element("span", "hidden-tag", part.slice(1, -1)) : part);
+  });
+}
+
 // Adds text with **bold** parts. Uses text nodes only, so a reply can never run code.
 function addText(parent, text) {
   text.split(/\*\*(.+?)\*\*/g).forEach((part, i) => {
@@ -61,7 +79,9 @@ async function ask(message) {
   const chat = chatNumber;
   welcome.hidden = true;
   const mine = element("div", "mine");
-  mine.append(element("p", "", message));
+  const bubble = element("p");
+  showMessage(bubble, hideSecrets(message));
+  mine.append(bubble);
   const reply = element("div", "reply");
   reply.append(element("p", "waiting", "PaisaSaathi is writing…"));
   log.append(mine, reply);
@@ -87,9 +107,10 @@ async function ask(message) {
     reply.append(element("p", "error", data.error));
   } else {
     threadId = data.thread_id;
+    if (data.message) showMessage(bubble, data.message);
     showReply(reply, data.reply);
     if (data.hidden) {
-      reply.append(element("p", "hidden-note", "A private number in your message was hidden before it was sent."));
+      reply.append(element("p", "hidden-note", "Private details in your message were hidden before it was sent."));
     }
   }
   mine.scrollIntoView({ block: "start" });

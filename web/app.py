@@ -34,8 +34,22 @@ ENGLISH_ONLY = (
 
 # Devanagari and the other main Indian scripts, plus Urdu.
 INDIAN_SCRIPTS = re.compile(r"[\u0600-\u06FF\u0900-\u0DFF]")
+# The same four patterns are in static/chat.js. Change both together.
+# "OTP 123456", "my PIN is 1234", "OTP code: 123 456"
 SECRET_WORD = re.compile(
-    r"\b(otp|pin|upi pin|mpin|cvv|password|passcode)\b(\s*(?:is|was|:|=|-)?\s*)(\d{3,8})\b",
+    r"\b(otp(?: code| number)?|pin|upi pin|mpin|cvv|password|passcode|pass|pwd)\b"
+    r"(\s*(?:is|was|:|=|-)?\s*)(\d{3}[ -]\d{3}|\d{2}[ -]\d{2}|\d{3,8})\b",
+    re.IGNORECASE,
+)
+# "password is Abc@123": a password with letters must contain a digit or a symbol,
+# so that "my password is not working" stays as it is.
+SECRET_TEXT = re.compile(
+    r"\b(password|passcode|pass|pwd)\b(\s*(?:is|was|:|=)\s*)(?=\S*[\d@#$%^&*_])(\S{4,})",
+    re.IGNORECASE,
+)
+# "123456 is my OTP"
+SECRET_FIRST = re.compile(
+    r"\b(\d{3,8})\b(\s+(?:is|was)\s+(?:my |the )?(?:otp|pin|upi pin|mpin|cvv|password|passcode)\b)",
     re.IGNORECASE,
 )
 LONG_NUMBER = re.compile(r"\b\d(?:[ -]?\d){11,18}\b")
@@ -51,8 +65,10 @@ def needs_english_notice(text):
 
 
 def hide_secrets(text):
-    """Hide OTPs, PINs and card-length numbers before the text leaves this computer."""
+    """Hide OTPs, PINs, passwords and card-length numbers before the text leaves this computer."""
     hidden = SECRET_WORD.sub(r"\1\2[hidden]", text)
+    hidden = SECRET_TEXT.sub(r"\1\2[hidden]", hidden)
+    hidden = SECRET_FIRST.sub(r"[hidden]\2", hidden)
     hidden = LONG_NUMBER.sub("[number hidden]", hidden)
     return hidden, hidden != text
 
@@ -206,15 +222,17 @@ class Handler(BaseHTTPRequestHandler):
         if len(message) > MAX_MESSAGE:
             return self.send_json(400, {"error": f"Please keep it under {MAX_MESSAGE} characters."})
 
-        if needs_english_notice(message):
-            return self.send_json(200, {"reply": ENGLISH_ONLY, "thread_id": thread_id, "hidden": False})
-
         message, hidden = hide_secrets(message)
+        if needs_english_notice(message):
+            return self.send_json(200, {"reply": ENGLISH_ONLY, "thread_id": thread_id,
+                                        "hidden": False, "message": message})
+
         try:
             reply, thread_id = self.agent.ask(message, thread_id)
         except AgentError as error:
             return self.send_json(502, {"error": str(error)})
-        self.send_json(200, {"reply": reply, "thread_id": thread_id, "hidden": hidden})
+        self.send_json(200, {"reply": reply, "thread_id": thread_id, "hidden": hidden,
+                             "message": message})
 
     def log_message(self, *args):
         """Keep users' questions and requests out of the console."""

@@ -4,6 +4,8 @@ PaisaSaathi ("money companion") is an AI agent that helps people in India use di
 
 > Student project for the Edunet Foundation and IBM SkillsBuild internship, Problem Statement No. 7. It is for education only and is not financial or legal advice. If you lost money to online fraud in India, call **1930** immediately.
 
+**[Watch the demo video (2:18)](https://drive.google.com/file/d/1kebg5ZSFmDCyfQGfyBgQajpiylHX_kdz/view)**
+
 ![PaisaSaathi marks a QR code message as a scam](docs/images/scam-check.jpg)
 
 ## The problem
